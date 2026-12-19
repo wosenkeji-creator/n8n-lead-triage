@@ -4,7 +4,7 @@ Try a lead qualification rule on six fictional requests. A demo due in 14 days i
 
 **[Try the interactive example](https://wosenkeji-creator.github.io/n8n-lead-triage/)** · [Download the workflow JSON](https://github.com/wosenkeji-creator/n8n-lead-triage/releases/download/v1.0.0/workflow.json) · [Read the tests](./test.mjs)
 
-## Import and verify
+## Import and verify the six-row example
 
 1. Save [workflow.json](./docs/workflow.json) using the raw download button on GitHub. Inspect the two short JavaScript steps before importing.
 2. In an empty n8n editor, choose **Import from File**. Keep the workflow inactive. No model, external connection, credentials, or community node is needed.
@@ -21,7 +21,24 @@ Try a lead qualification rule on six fictional requests. A demo due in 14 days i
 
 The preview lets you change A-01. The downloaded workflow always starts with the original six rows.
 
-## Adapt the rule
+## What if the buyer sends the same quote request twice?
+
+A buyer asks for 300 units delivered to Germany. You already know the quantity and destination. What would you ask next?
+
+[Try the three-row RFQ exercise in English](https://agentflowkits.com/quote-triage/?lang=en&src=en&utm_source=github&utm_medium=referral&utm_campaign=quote_triage&utm_content=readme_en) · [中文演示](https://agentflowkits.com/quote-triage/?lang=zh&src=cn&utm_source=github&utm_medium=referral&utm_campaign=quote_triage&utm_content=readme_zh)
+
+We imported this separate workflow into n8n and ran it with fictional data. Three rows produced two drafts.
+
+| Request | Result | What to check |
+| --- | --- | --- |
+| RFQ-101 | Missing details | The draft asks only for the model number and delivery date. |
+| RFQ-102, twice | Ready for review | Both copies agree on 300 units of AX-12. Review one reply before quoting. |
+
+**Try a conflicting update.** Change the quantity on just the first copy of RFQ-102 to 350. The two rows now disagree, so the draft disappears. A person needs to resolve the quantity first.
+
+The demo includes a free n8n JSON download. It groups IDs within one run, drafts in English and Chinese, and sends nothing. The six-row workflow in this repository remains a separate exercise.
+
+## Adapt the six-row lead qualification rule
 
 Use a ticket ID that identifies one inquiry. Grouping uses the trimmed, uppercase ID within the current batch. The output keeps first-seen order. Each row in the output has an ID, a count, a lane and a reason.
 
