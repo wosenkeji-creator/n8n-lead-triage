@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try an n8n lead qualification workflow with fictional demo requests. Merge duplicates, catch missing consent and test your own priority window. Download the manual JSON example.">
+<meta name="description" content="Try an n8n lead qualification workflow with fictional demo requests. Merge duplicates, catch missing consent and test a 14-day cutoff. Download the manual JSON example.">
 <title>n8n lead triage workflow · Interactive example</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262b' rx='6'/%3E%3Cpath stroke='%23ffe279' stroke-width='4' d='M7 9h18M7 16h13M7 23h7'/%3E%3C/svg%3E">
 <style>
@@ -38,7 +38,7 @@ button,.btn{cursor:pointer;font:600 14px system-ui}.btn{text-decoration:none;bor
 </section>
 <section><div class="bar"><h2>Review queue</h2><span class="quiet" id="count"></span></div>
 <div id="results" role="status" aria-live="polite"></div></section></div>
-<div class="actions"><a class="btn" href="./workflow.json" download="lead-triage.json">Download n8n workflow ↓</a><a href="#guide">Import instructions</a><p>The file contains the original fictional examples. This preview runs in your browser. It sends no messages and calls no AI services.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/wosenkeji-creator/n8n-lead-triage/releases/download/v1.0.0/workflow.json">Download n8n workflow ↓</a><a href="#guide">Import instructions</a><p><a href="./workflow.json" download="lead-triage.json">Backup JSON</a> · Both downloads contain the original fictional examples. This preview runs in your browser. It sends no messages and calls no AI services.</p></div>
 <div class="steps" id="guide"><h2>Run the example in n8n</h2><ol>
 <li><strong>01 &nbsp; Import the JSON</strong>Use a blank workflow in your own n8n installation. In the editor menu, choose Import from File and select the downloaded JSON.</li>
 <li><strong>02 &nbsp; Run once</strong>Keep the manual trigger. Execute the workflow and open Group and triage. Look for five output items. A-03 has two rows and must be on hold.</li>

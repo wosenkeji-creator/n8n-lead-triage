@@ -2,7 +2,7 @@
 
 Try a lead qualification rule on six fictional requests. A demo due in 14 days is ready for review. A duplicate with conflicting permission stops the entire ticket. The exercise uses a manual trigger and two Code nodes. It sends nothing.
 
-**[Try the interactive example](https://wosenkeji-creator.github.io/n8n-lead-triage/)** · [Download the workflow JSON](https://raw.githubusercontent.com/wosenkeji-creator/n8n-lead-triage/main/docs/workflow.json) · [Read the tests](./test.mjs)
+**[Try the interactive example](https://wosenkeji-creator.github.io/n8n-lead-triage/)** · [Download the workflow JSON](https://github.com/wosenkeji-creator/n8n-lead-triage/releases/download/v1.0.0/workflow.json) · [Read the tests](./test.mjs)
 
 ## Import and verify
 
@@ -40,4 +40,4 @@ Run `node --test test.mjs` with Node.js 20 or newer. The test runs the code embe
 
 - [n8n's workflow import guide](https://docs.n8n.io/workflows/export-import/)
 - [AgentFlowKits guide to a solo founder's automation stack](https://agentflowkits.com/blog/ai-automation-stack-for-solo-founders?utm_source=github&utm_medium=referral&utm_campaign=lead_triage)
-- [AgentFlowKits starter pack on Gumroad](https://wosenkeji.gumroad.com/l/agentflow-starter-pack?utm_source=github&utm_medium=readme&utm_campaign=lead_triage) — optional paid resource from the project author for more n8n and MCP examples. The entire exercise here is free.
+- [AgentFlowKits Starter Pack · $5.99 on Gumroad](https://wosenkeji.gumroad.com/l/agentflow-starter-pack?utm_source=github&utm_medium=readme&utm_campaign=lead_triage) — a separate kit from the author for n8n IndexNow submissions, telemetry, MCP configuration and a router-worker prompt. You can complete the entire lead triage exercise for free.
