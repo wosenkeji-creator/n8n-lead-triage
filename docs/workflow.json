@@ -1,0 +1,89 @@
+{
+  "name": "Triage inbound demo requests without sending messages",
+  "nodes": [
+    {
+      "id": "3d5b84a2-9a80-4780-a04d-cda25a68c615",
+      "parameters": {},
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f7134356-3081-4856-bcaf-4e8aa77004a1",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Fictional tickets. Keep the manual trigger while testing.\nconst rows = [\n  {\n    \"id\": \"A-01\",\n    \"permission\": true,\n    \"request\": \"demo\",\n    \"days\": 14\n  },\n  {\n    \"id\": \"A-02\",\n    \"permission\": true,\n    \"request\": \"demo\",\n    \"days\": 15\n  },\n  {\n    \"id\": \"A-03\",\n    \"permission\": true,\n    \"request\": \"demo\",\n    \"days\": 3\n  },\n  {\n    \"id\": \" a-03 \",\n    \"permission\": false,\n    \"request\": \"info\",\n    \"days\": 7\n  },\n  {\n    \"id\": \"A-04\",\n    \"permission\": true,\n    \"request\": \"demo\",\n    \"days\": null\n  },\n  {\n    \"id\": \"A-05\",\n    \"permission\": true,\n    \"request\": \"info\",\n    \"days\": 4\n  }\n];\nreturn rows.map(json => ({ json }));"
+      },
+      "name": "Six fictional requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ]
+    },
+    {
+      "id": "0baa20e9-e7f6-4981-b71e-53c5dc96ca45",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function triage(input) {\n  if (!Array.isArray(input)) throw new TypeError(\"Expected an array of requests\");\n  const groups = new Map();\n  input.forEach((row, index) => {\n    const id = typeof row?.id === 'string' ? row.id.trim().toUpperCase() : '';\n    if (!/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(id)) {\n      throw new Error('Invalid ticket ID on row ' + (index + 1));\n    }\n    if (!groups.has(id)) groups.set(id, []);\n    groups.get(id).push(row);\n  });\n  const results = [];\n  for (const [id, rows] of groups) {\n    const deny = rows.some(r => r.permission !== true);\n    const invalid = rows.some(r => !['demo', 'info'].includes(r.request) ||\n      !Number.isInteger(r.days) || r.days < 0 || r.days > 365);\n    const soon = rows.some(r => r.request === 'demo' && r.days <= 14);\n    const lane = deny ? 'HOLD' : invalid ? 'CHECK' : soon ? 'PRIORITY' : 'REVIEW';\n    const reason = {\n      HOLD: 'Permission missing or denied. Do not contact.',\n      CHECK: 'Correct the request type or timeline before review.',\n      PRIORITY: 'A demo is due within 14 days. Review it first.',\n      REVIEW: 'No urgent demo request. Add to the regular queue.'\n    }[lane];\n    results.push({ id, count: rows.length, lane, reason });\n  }\n  return results;\n}\n\nreturn triage($input.all().map(item => item.json)).map(json => ({ json }));"
+      },
+      "name": "Group and triage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "id": "7c0dec95-8709-42b4-8bc2-531d6f8cf080",
+      "parameters": {
+        "content": "## What to check\nRun once, then open **Group and triage**. The six rows become five tickets. A-03 must remain on HOLD even when you reverse its two rows. Fix the missing day for A-04 and try again.\n\nNo connections, messages, AI calls, or credentials required. Keep test data fictional.",
+        "height": 208,
+        "width": 660
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -24,
+        -266
+      ],
+      "name": "Read me"
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Six fictional requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Six fictional requests": {
+      "main": [
+        [
+          {
+            "node": "Group and triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

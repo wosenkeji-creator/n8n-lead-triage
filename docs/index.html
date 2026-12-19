@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try an n8n lead qualification workflow with fictional demo requests. Merge duplicates, catch missing consent and test your own priority window. Download the manual JSON example.">
+<title>n8n lead triage workflow · Interactive example</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262b' rx='6'/%3E%3Cpath stroke='%23ffe279' stroke-width='4' d='M7 9h18M7 16h13M7 23h7'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:#23262b;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main,header,footer{width:min(1100px,92%);margin:auto}header,footer,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:72px;border-bottom:1px solid #dcdcd6}a{color:inherit;text-underline-offset:4px}.brand{font-weight:800;letter-spacing:-.8px;font-size:20px;display:flex;align-items:center;gap:10px}.brand svg{width:32px}
+header a,footer{font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,5.6vw,69px);line-height:1.06;letter-spacing:-.061em;font-weight:750;margin:12px 0 18px;max-width:870px}h2{font-size:21px;letter-spacing:-.6px}p{color:#515665}.intro{padding:42px 0 28px}.intro p{font-size:18px;max-width:725px}.eyebrow,.code,.tag{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.045em}.eyebrow{text-transform:uppercase;color:#474d5a}.mark{background:linear-gradient(transparent 71%,#ffe279 71%)}
+.card{background:white;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #d6d7d2,0 12px 35px #20304409}
+section{min-width:0;padding:26px 28px}.dark{color:white;background:#23262b}.dark p{color:#c9ced9;font-size:14px}.bar{margin-bottom:17px}.dark .bar button{color:#ffe279;padding:5px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}input[type=number],select{display:block;width:100%;margin-top:5px;background:#343840;color:white;border:1px solid #666d7b;border-radius:8px;padding:11px;font:inherit;color-scheme:dark}input[type=checkbox]{width:18px;height:18px;accent-color:#ffe279;flex-shrink:0}
+.check{display:flex;gap:9px;align-items:start;line-height:1.4}.explain{border-top:1px solid #545a63;padding-top:15px}.explain strong{color:#ffe279}.output{display:grid;grid-template-columns:60px 89px 1fr;align-items:center;gap:14px;border-top:1px solid #ebebe6;padding:15px 6px;font-size:14px}.output:first-child{background:#fffae9;border-radius:8px;border-color:transparent}.output p{font-size:14px}.tag{justify-self:start;border-radius:5px;padding:6px 8px}.PRIORITY{color:#106145;background:#d6f5e5}.REVIEW{color:#234699;background:#e5ecff}.CHECK{color:#794604;background:#fff1c5}.HOLD{color:#982735;background:#ffe7e7}.code{font-size:13px}
+button,.btn{cursor:pointer;font:600 14px system-ui}.btn{text-decoration:none;border-radius:9px;background:#23262b;color:white;padding:14px 19px;display:inline-block}.btn:hover{background:#414754}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #499fff;outline-offset:3px}
+.actions{margin:22px 0 35px}.actions p{font-size:14px;max-width:490px}.actions a:not(.btn){font-size:14px}
+.steps{border-block:1px solid #dadad3;padding:28px 0}.steps ol{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:28px;padding:0;margin:20px 0 0}.steps li{font-size:15px;color:#515665}.steps strong{display:block;color:#23262b;margin-bottom:6px}footer{padding:23px 0 32px}.quiet{color:#666b77;font-size:13px}
+@media(max-width:820px){.card,.steps ol{grid-template-columns:1fr}.actions{justify-content:start}.steps ol{gap:15px}section{padding:22px}.intro{padding:27px 0}.intro p{font-size:16px}}
+@media(max-width:490px){.output{grid-template-columns:1fr auto;gap:7px;padding:11px 7px}.output p{grid-column:1/-1}.brand{font-size:18px}h1{font-size:38px}section{padding:20px 15px}.actions{align-items:start;flex-direction:column}.btn{width:100%;text-align:center}.dark .bar{margin-bottom:12px}}
+</style></head>
+<body>
+<header><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#23262b" rx="6"/><path stroke="#ffe279" stroke-width="4" d="M7 9h18M7 16h13M7 23h7"/></svg>AgentFlowKits</span><a href="https://github.com/wosenkeji-creator/n8n-lead-triage">Source on GitHub ↗</a></header>
+<main>
+<div class="intro"><div class="eyebrow">n8n workflow lab &nbsp; / &nbsp; 01</div><h1>Which demo request gets <span class="mark">reviewed first?</span></h1>
+<p>Six sample requests become five tickets. Change the first request to see how timing, duplicates and permission affect the queue.</p></div>
+<div class="card">
+<section class="dark"><div class="bar"><h2>Try ticket A-01</h2><button id="reset">Reset</button></div>
+<form id="controls">
+<label>Request type<select id="kind"><option value="demo">Book a demo</option><option value="info">Ask for information</option></select></label>
+<label>Days until launch<input type="number" id="days" min="0" max="365" step="1" value="14"></label>
+<label class="check"><input type="checkbox" id="allow" checked>Permission to reply is confirmed</label>
+<label class="check"><input type="checkbox" id="conflict">Add a duplicate with permission denied</label>
+</form>
+<p class="explain"><strong>Try it.</strong> Change 14 to 15, then add a conflicting duplicate. A denied request always puts that ticket on hold.</p>
+</section>
+<section><div class="bar"><h2>Review queue</h2><span class="quiet" id="count"></span></div>
+<div id="results" role="status" aria-live="polite"></div></section></div>
+<div class="actions"><a class="btn" href="./workflow.json" download="lead-triage.json">Download n8n workflow ↓</a><a href="#guide">Import instructions</a><p>The file contains the original fictional examples. This preview runs in your browser. It sends no messages and calls no AI services.</p></div>
+<div class="steps" id="guide"><h2>Run the example in n8n</h2><ol>
+<li><strong>01 &nbsp; Import the JSON</strong>Use a blank workflow in your own n8n installation. In the editor menu, choose Import from File and select the downloaded JSON.</li>
+<li><strong>02 &nbsp; Run once</strong>Keep the manual trigger. Execute the workflow and open Group and triage. Look for five output items. A-03 has two rows and must be on hold.</li>
+<li><strong>03 &nbsp; Test the boundary</strong>Change the missing day on A-04 to 7 in Six fictional requests. Execute again. A-04 should move from CHECK to PRIORITY.</li>
+</ol></div>
+</main><footer><span>AgentFlowKits · Manual n8n example</span><a href="https://agentflowkits.com/comparisons/best-claude-workflows?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=lead_triage">Related guide to Claude workflows ↗</a></footer>
+<script>
+'use strict';
+function triage(input) {
+  if (!Array.isArray(input)) throw new TypeError("Expected an array of requests");
+  const groups = new Map();
+  input.forEach((row, index) => {
+    const id = typeof row?.id === 'string' ? row.id.trim().toUpperCase() : '';
+    if (!/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(id)) {
+      throw new Error('Invalid ticket ID on row ' + (index + 1));
+    }
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(row);
+  });
+  const results = [];
+  for (const [id, rows] of groups) {
+    const deny = rows.some(r => r.permission !== true);
+    const invalid = rows.some(r => !['demo', 'info'].includes(r.request) ||
+      !Number.isInteger(r.days) || r.days < 0 || r.days > 365);
+    const soon = rows.some(r => r.request === 'demo' && r.days <= 14);
+    const lane = deny ? 'HOLD' : invalid ? 'CHECK' : soon ? 'PRIORITY' : 'REVIEW';
+    const reason = {
+      HOLD: 'Permission missing or denied. Do not contact.',
+      CHECK: 'Correct the request type or timeline before review.',
+      PRIORITY: 'A demo is due within 14 days. Review it first.',
+      REVIEW: 'No urgent demo request. Add to the regular queue.'
+    }[lane];
+    results.push({ id, count: rows.length, lane, reason });
+  }
+  return results;
+}
+const seed=[{"id":"A-01","permission":true,"request":"demo","days":14},{"id":"A-02","permission":true,"request":"demo","days":15},{"id":"A-03","permission":true,"request":"demo","days":3},{"id":" a-03 ","permission":false,"request":"info","days":7},{"id":"A-04","permission":true,"request":"demo","days":null},{"id":"A-05","permission":true,"request":"info","days":4}];
+const el=id=>document.getElementById(id);
+function render() {
+ const rows=seed.map(r=>({...r}));
+ rows[0]={id:'A-01',request:el('kind').value,days:el('days').valueAsNumber,permission:el('allow').checked};
+ if(el('conflict').checked) rows.push({...rows[0],permission:false});
+ const tickets=triage(rows);
+ el('count').textContent=rows.length+' rows → '+tickets.length+' tickets';
+ const view=el('results');view.replaceChildren();
+ for(const t of tickets){
+  const row=document.createElement('div');row.className='output';
+  for (const [tag,cls,txt] of [['span','code',t.id],['span','tag '+t.lane,t.lane],['p','',(t.count>1?t.count+' rows. ':'')+t.reason]]){
+   const e=document.createElement(tag);e.className=cls;e.textContent=txt;row.append(e);
+  }
+  view.append(row);
+ }
+}
+el('controls').addEventListener('input',render);
+el('controls').addEventListener('submit',e=>e.preventDefault());
+el('reset').onclick=()=>{el('controls').reset();render()};
+render();
+</script></body></html>
