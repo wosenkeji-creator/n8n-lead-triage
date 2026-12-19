@@ -40,4 +40,5 @@ Run `node --test test.mjs` with Node.js 20 or newer. The test runs the code embe
 
 - [n8n's workflow import guide](https://docs.n8n.io/workflows/export-import/)
 - [AgentFlowKits guide to a solo founder's automation stack](https://agentflowkits.com/blog/ai-automation-stack-for-solo-founders?utm_source=github&utm_medium=referral&utm_campaign=lead_triage)
-- [AgentFlowKits Starter Pack · $5.99 on Gumroad](https://wosenkeji.gumroad.com/l/agentflow-starter-pack?utm_source=github&utm_medium=readme&utm_campaign=lead_triage) — a separate kit from the author for n8n IndexNow submissions, telemetry, MCP configuration and a router-worker prompt. You can complete the entire lead triage exercise for free.
+- [Plan a workflow in plain English](https://wosenkeji.gumroad.com/l/uthhd?utm_source=github&utm_medium=readme&utm_campaign=workflow_brief) — an optional paid brief and a small three-node practice workflow from the author ($12 minimum). Use it to document your own inputs, decision rule and manual quality check. The free triage workflow above is complete without it.
+- [Check IndexNow URLs offline](https://gist.github.com/wosenkeji-creator/c1426e2bb50202244de9cf6dd4abffcb) — a separate free example for people working on search automation.
