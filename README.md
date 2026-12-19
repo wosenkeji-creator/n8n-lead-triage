@@ -1,0 +1,43 @@
+# n8n lead triage with no external accounts
+
+Try a lead qualification rule on six fictional requests. A demo due in 14 days is ready for review. A duplicate with conflicting permission stops the entire ticket. The exercise uses a manual trigger and two Code nodes. It sends nothing.
+
+**[Try the interactive example](https://wosenkeji-creator.github.io/n8n-lead-triage/)** · [Download the workflow JSON](https://raw.githubusercontent.com/wosenkeji-creator/n8n-lead-triage/main/docs/workflow.json) · [Read the tests](./test.mjs)
+
+## Import and verify
+
+1. Save [workflow.json](./docs/workflow.json) using the raw download button on GitHub. Inspect the two short JavaScript steps before importing.
+2. In an empty n8n editor, choose **Import from File**. Keep the workflow inactive. No model, external connection, credentials, or community node is needed.
+3. Run it once and open **Group and triage**. Compare the five output items with the table below.
+4. In **Six fictional requests**, replace the missing day on A-04 with 7. Run again. It should move from CHECK to PRIORITY.
+
+| Ticket | Expected | Why |
+| --- | --- | --- |
+| A-01 | PRIORITY | A demo is due in exactly 14 days. |
+| A-02 | REVIEW | The demo is 15 days away. |
+| A-03 | HOLD | Two rows share an ID. One denies permission. |
+| A-04 | CHECK | The timeline is missing. |
+| A-05 | REVIEW | This is an information request. |
+
+The preview lets you change A-01. The downloaded workflow always starts with the original six rows.
+
+## Adapt the rule
+
+Use a ticket ID that identifies one inquiry. Grouping uses the trimmed, uppercase ID within the current batch. The output keeps first-seen order. Each row in the output has an ID, a count, a lane and a reason.
+
+- **HOLD** if any row lacks an explicit boolean `true` permission. A later row cannot override a denial.
+- **CHECK** for anything except `demo` or `info`, or when days is missing, fractional, a string, or outside 0–365.
+- **PRIORITY** if at least one valid demo request is due within 14 days.
+- **REVIEW** for the rest.
+
+An invalid ticket ID stops the batch to avoid merging unrelated requests. This exercise has no persistent storage, identity verification, or automatic outreach. Use synthetic rows while experimenting. An operator must review any real-world decisions. Your n8n instance may retain execution history.
+
+## Test locally
+
+Run `node --test test.mjs` with Node.js 20 or newer. The test runs the code embedded in the JSON, checks duplicate handling in both orders, and compares the browser example with the template. The tests require no packages. Review the code before running any changed workflow.
+
+## Related resources
+
+- [n8n's workflow import guide](https://docs.n8n.io/workflows/export-import/)
+- [AgentFlowKits guide to a solo founder's automation stack](https://agentflowkits.com/blog/ai-automation-stack-for-solo-founders?utm_source=github&utm_medium=referral&utm_campaign=lead_triage)
+- [AgentFlowKits starter pack on Gumroad](https://wosenkeji.gumroad.com/l/agentflow-starter-pack?utm_source=github&utm_medium=readme&utm_campaign=lead_triage) — optional paid resource from the project author for more n8n and MCP examples. The entire exercise here is free.
